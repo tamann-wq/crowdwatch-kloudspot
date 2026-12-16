@@ -2,7 +2,7 @@
   "name": "crowdwatch",
   "private": true,
   "version": "1.0.0",
-  "description": "CrowdWatch — Crowd Management System dashboard (React + Vite)",
+  "description": "CrowdWatch — Crowd Management System dashboard",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
