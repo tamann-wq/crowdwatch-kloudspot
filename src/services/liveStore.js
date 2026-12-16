@@ -1,9 +1,3 @@
-/**
- * In-memory store for real-time Socket.IO data, keyed by siteId.
- * Events arrive for ALL sites; keeping each site's data separate means switching
- * sites never shows another site's numbers, and recent activity collected while the
- * app is open is available instantly. Consumed via useSyncExternalStore.
- */
 export const MAX_ALERTS_PER_SITE = 50;
 
 const isStr = (v) => typeof v === 'string' && v.length > 0;

@@ -2,7 +2,7 @@ import axios from 'axios';
 import { API_BASE_URL } from '../config/env';
 import { tokenStorage } from '../utils/tokenStorage';
 
-/** Normalised error thrown by every service call. Never contains request bodies or tokens. */
+
 export class ApiError extends Error {
   constructor({ message, status = null, code = null, isSessionError = false }) {
     super(message);
@@ -28,7 +28,6 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 
-// AuthContext registers this so the API layer can end the session without importing React.
 let onSessionInvalid = null;
 export const setSessionInvalidHandler = (handler) => {
   onSessionInvalid = handler;
@@ -40,13 +39,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-/**
- * Session failures (verified against staging):
- *   401 "Missing Authorization header"  → no/blank token
- *   403 "Invalid or expired token"      → bad or expired JWT
- * Any OTHER 403 (e.g. "You are not authorised to run simulation") is a permission
- * error and must NOT log the user out.
- */
+
 const SESSION_403 = /invalid or expired token/i;
 
 api.interceptors.response.use(

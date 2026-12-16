@@ -44,7 +44,7 @@ describe('liveStore', () => {
 
   it('normalises and validates alert payloads', () => {
     const s = createLiveStore();
-    s.pushAlert({ siteId: 'A' }); // no eventId → ignored
+    s.pushAlert({ siteId: 'A' });
     s.pushAlert(null);
     s.pushAlert(alert({ severity: 'weird', direction: 'exit', personName: '' }));
     expect(s.getState().alerts.A).toHaveLength(1);

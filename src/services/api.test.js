@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import api, { ApiError, setSessionInvalidHandler } from './api';
 import { tokenStorage } from '../utils/tokenStorage';
 
-/** Replace the HTTP layer with a fake adapter that returns the given status/body. */
 function respond(status, data) {
   api.defaults.adapter = (config) =>
     status === 'network'
