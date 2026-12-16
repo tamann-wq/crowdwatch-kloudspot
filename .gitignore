@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+
+# environment & secrets (never commit)
+.env
+.env.local
+.env.*.local
+
+# logs & editor
+*.log
+npm-debug.log*
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# end-to-end artefacts (screenshots may contain staging data)
+e2e/.artifacts/

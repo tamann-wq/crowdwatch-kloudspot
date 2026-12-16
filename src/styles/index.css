@@ -1,0 +1,177 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/* ==========================================================================
+   CrowdWatch design system — "Precision"
+   Cool zinc canvas · white surfaces with hairline borders · indigo-violet accent
+   · ink "live" surfaces for real-time data · monospace numerals for time.
+   Every text/background pair below is checked against WCAG AA (4.5:1).
+   ========================================================================== */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Neutrals */
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #fafafb;
+  --color-line: #e6e7eb;
+  --color-line-strong: #d3d5db;
+  --color-ink: #0b0d12;
+  --color-ink-2: #3c4250; /* 9.3:1 on canvas */
+  --color-ink-3: #5f6573; /* 5.4:1 on canvas, 5.8:1 on white */
+
+  /* Ink surfaces (live hero card, tooltips) */
+  --color-night: #0b0d12;
+  --color-night-2: #161922;
+  --color-night-line: #262a36;
+  --color-night-text: #a3a9b6; /* 8.2:1 on night */
+
+  /* Brand — indigo-violet */
+  --color-brand-50: #f1f0ff;
+  --color-brand-100: #e4e2ff;
+  --color-brand-200: #cbc7fe;
+  --color-brand-300: #aaa3fb;
+  --color-brand-400: #8b83f7;
+  --color-brand-500: #6c63f0;
+  --color-brand-600: #5548e0; /* white text 6.2:1 */
+  --color-brand-700: #4537c4;
+  --color-brand-800: #372d99;
+
+  /* Status (reserved — never used as chart series) */
+  --color-ok: #0f7a3d;
+  --color-ok-soft: #e9f7ef;
+  --color-live: #4ade80; /* on night surfaces only */
+  --color-warn: #a85a00;
+  --color-warn-soft: #fdf4e3;
+  --color-danger: #c2302a;
+  --color-danger-soft: #fdeeed;
+  --color-info: #2c5fd3;
+  --color-info-soft: #ecf2fe;
+
+  /* Data-viz series (validated all-pairs: CVD ΔE ≥ 12, contrast ≥ 3:1 on white) */
+  --color-series-occupancy: #5548e0;
+  --color-series-male: #00927f;
+  --color-series-female: #d9601a;
+
+  --radius-card: 0.875rem;
+  --shadow-xs: 0 1px 2px rgb(11 13 18 / 0.04);
+  --shadow-card: 0 1px 2px rgb(11 13 18 / 0.04), 0 1px 1px rgb(11 13 18 / 0.02);
+  --shadow-lift: 0 8px 24px -12px rgb(11 13 18 / 0.18), 0 2px 6px -2px rgb(11 13 18 / 0.06);
+  --shadow-pop: 0 16px 40px -12px rgb(11 13 18 / 0.28), 0 4px 12px -4px rgb(11 13 18 / 0.1);
+
+  --animate-enter: enter 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-live: live 2s ease-out infinite;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes live {
+    0% {
+      box-shadow: 0 0 0 0 currentColor;
+      opacity: 0.55;
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 6px transparent;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-ink;
+  }
+  ::selection {
+    @apply bg-brand-100 text-ink;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Surfaces */
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-(--shadow-card);
+  }
+  .card-interactive {
+    @apply transition-[box-shadow,border-color] duration-200 hover:border-line-strong hover:shadow-(--shadow-lift);
+  }
+  .card-night {
+    @apply rounded-card border border-night-line bg-night text-white shadow-(--shadow-lift);
+  }
+
+  /* Typography helpers */
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase;
+  }
+  .display-number {
+    @apply font-semibold tracking-[-0.03em] tabular-nums;
+  }
+
+  /* Form fields */
+  .field-input {
+    @apply h-11 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-sm text-ink shadow-(--shadow-xs)
+      transition-[border-color,box-shadow] duration-150 placeholder:text-ink-3/80
+      hover:border-ink-3/40 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15 focus:outline-none
+      disabled:cursor-not-allowed disabled:bg-surface-2 disabled:text-ink-3;
+  }
+  .field-input[aria-invalid='true'] {
+    @apply border-danger focus:border-danger focus:ring-danger/15;
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-line) 0%, #eef0f3 40%, var(--color-line) 80%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  .skeleton-night {
+    background: linear-gradient(90deg, var(--color-night-2) 0%, #222633 40%, var(--color-night-2) 80%);
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Page-section entrance (disabled by prefers-reduced-motion below) */
+  .enter {
+    @apply animate-enter;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
