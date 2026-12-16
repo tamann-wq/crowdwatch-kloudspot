@@ -1,7 +1,3 @@
-/**
- * Page title block. The description <p> directly follows the <h1> (an established
- * structure the end-to-end suites rely on).
- */
 export default function PageHeader({ eyebrow, title, description, actions }) {
   return (
     <div className="enter flex flex-wrap items-end justify-between gap-x-6 gap-y-4">

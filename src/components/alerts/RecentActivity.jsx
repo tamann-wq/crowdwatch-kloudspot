@@ -5,8 +5,6 @@ import StatePanel from '../common/StatePanel';
 import AlertItem from './AlertItem';
 
 const VISIBLE = 12;
-
-/** Live entry/exit feed for the selected site (from Socket.IO `alert` events). */
 export default function RecentActivity({ site, className }) {
   const alerts = useLiveAlerts(site?.siteId);
   const { status } = useSocketStatus();

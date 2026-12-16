@@ -1,9 +1,5 @@
 import { useId } from 'react';
 
-/**
- * Tiny dependency-free trend line for KPI cards. Purely decorative (aria-hidden):
- * the same values are available in the charts and their table views.
- */
 export default function Sparkline({ values, width = 120, height = 36, stroke = 'currentColor', className }) {
   const id = useId();
   const points = (values ?? []).filter((v) => typeof v === 'number' && Number.isFinite(v));

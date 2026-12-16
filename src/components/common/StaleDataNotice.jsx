@@ -1,10 +1,7 @@
 import { RotateCw, TriangleAlert } from 'lucide-react';
 import RelativeTime from './RelativeTime';
 
-/**
- * Subtle banner shown when a background refresh failed but the last successful data
- * is still on screen. Disappears automatically once a refresh succeeds.
- */
+
 export default function StaleDataNotice({ updatedAt, error, onRetry, retrying }) {
   return (
     <div

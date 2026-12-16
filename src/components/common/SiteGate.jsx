@@ -3,7 +3,7 @@ import Card from './Card';
 import Skeleton from './Skeleton';
 import StatePanel from './StatePanel';
 
-/** Renders children(site) only once GET /api/sites has produced a selected site. */
+
 export default function SiteGate({ children }) {
   const { selectedSite, sites, isLoading, error, retry } = useSites();
 

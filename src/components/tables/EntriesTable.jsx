@@ -5,7 +5,6 @@ import { capitalize, formatDuration, shortZoneName } from '../../utils/format';
 import { formatClock, formatDate } from '../../utils/time';
 import { cn } from '../../utils/cn';
 
-/** Two-line timestamp from the raw UTC epoch, in the site timezone. */
 function TimeCell({ utc, timeZone }) {
   if (typeof utc !== 'number') return <span className="text-ink-3">—</span>;
   return (
@@ -48,12 +47,11 @@ const rowKey = (r, i) => `${r.personId ?? 'p'}-${r.entryUtc ?? i}-${r.zoneId ?? 
 
 const COLUMNS = ['Visitor', 'Gender', 'Zone', 'Entry time', 'Exit time', 'Dwell time', 'Status', 'Severity'];
 
-/** Table on ≥md screens, stacked cards on mobile. Every value is derived from the API record. */
+
 export default function EntriesTable({ records, site, dimmed }) {
   const tz = site.timezone;
   return (
     <div className={cn('transition-opacity duration-200', dimmed && 'opacity-50')} aria-busy={dimmed || undefined}>
-      {/* Desktop / tablet — focusable so keyboard users can scroll it horizontally on narrower screens. */}
       <div className="hidden overflow-x-auto md:block" tabIndex={0} role="region" aria-label={`Visitor entries for ${site.name}`}>
         <table className="w-full min-w-[920px] text-[13.5px]">
           <caption className="sr-only">Visitor entry and exit records for {site.name}</caption>
@@ -102,7 +100,7 @@ export default function EntriesTable({ records, site, dimmed }) {
         </table>
       </div>
 
-      {/* Mobile */}
+  
       <ul className="divide-y divide-line md:hidden">
         {records.map((r, i) => {
           const inside = r.exitUtc == null;

@@ -9,30 +9,11 @@ const VIEWS = [
   { id: 'table', label: 'Table', icon: Table2 },
 ];
 
-/**
- * Card wrapper for every chart: header, chart/table toggle (accessible data view),
- * and consistent loading / error / empty states.
- */
-export default function ChartCard({
-  title,
-  subtitle,
-  extra,
-  loading,
-  error,
-  onRetry,
-  isEmpty,
-  emptyTitle,
-  emptyMessage,
-  renderChart,
-  renderTable,
-  height = 288,
-  className,
-}) {
+export default function ChartCard({ title, subtitle, extra, loading, error, onRetry, isEmpty, emptyTitle, emptyMessage, renderChart, renderTable, height = 288, className, }) {
   const [view, setView] = useState('chart');
   const ready = !loading && !error && !isEmpty;
 
   return (
-    // min-w-0: grid items default to min-width:auto, which lets the measured SVG widen the track on mobile
     <section className={cn('card enter flex min-w-0 flex-col', className)}>
       <header className="flex flex-wrap items-start justify-between gap-3 px-5 pt-5">
         <div className="min-w-0">

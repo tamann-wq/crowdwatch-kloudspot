@@ -7,12 +7,11 @@ const TONES = {
   warn: 'bg-warn-soft text-warn ring-warn/20',
   danger: 'bg-danger-soft text-danger ring-danger/20',
   info: 'bg-info-soft text-info ring-info/20',
-  // For night (ink) surfaces
   night: 'bg-white/[0.08] text-white/85 ring-white/15',
   live: 'bg-live/10 text-live ring-live/30',
 };
 
-/** Small status pill. Colour is always paired with a text label (and optional icon). */
+
 export default function Badge({ tone = 'neutral', icon: Icon, className, children }) {
   return (
     <span

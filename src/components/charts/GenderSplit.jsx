@@ -1,10 +1,6 @@
 import { formatNumber } from '../../utils/format';
 import { CHART } from './chartTheme';
 
-/**
- * Proportion bar for the current male/female split (the "pie" view from the brief,
- * as a bar: easier to compare and to label). Values come straight from the source.
- */
 export default function GenderSplit({ male, female, caption }) {
   const total = male + female;
   if (!total) return null;

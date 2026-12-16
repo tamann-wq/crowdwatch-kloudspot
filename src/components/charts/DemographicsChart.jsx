@@ -16,7 +16,7 @@ export function SeriesLegend() {
   );
 }
 
-/** Male vs female hourly averages. Two series → legend + direct labels at the line ends. */
+
 export default function DemographicsChart({ buckets, timeZone }) {
   const last = buckets.at(-1);
   const maleOnTop = (last?.male ?? 0) >= (last?.female ?? 0);

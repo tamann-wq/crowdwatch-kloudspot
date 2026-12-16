@@ -1,9 +1,6 @@
 import { cn } from '../../utils/cn';
 
-/**
- * Toggle group (aria-pressed buttons). Used for chart/table views and date presets.
- * `value` may match none of the options (e.g. a custom date range).
- */
+
 export default function SegmentedControl({ options, value, onChange, label, disabled, size = 'sm', className }) {
   return (
     <div role="group" aria-label={label} className={cn('inline-flex rounded-lg bg-ink/[0.045] p-0.5', className)}>

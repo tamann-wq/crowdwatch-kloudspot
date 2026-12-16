@@ -1,7 +1,6 @@
 import { formatHour } from '../../utils/time';
 import { formatNumber } from '../../utils/format';
 
-/** Shared ink tooltip: hour range in the site timezone + one row per series. */
 export default function ChartTooltip({ active, payload, label, timeZone, unit = '' }) {
   if (!active || !payload?.length) return null;
   const start = Number(label);

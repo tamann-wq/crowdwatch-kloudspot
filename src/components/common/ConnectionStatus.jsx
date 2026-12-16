@@ -10,7 +10,7 @@ const STATES = {
   unauthorized: { label: 'Live feed unavailable', dot: 'bg-danger', text: 'text-danger', pill: 'bg-danger-soft ring-danger/20', retry: true },
 };
 
-/** Real-time connection indicator — colour is always paired with a text label. */
+
 export default function ConnectionStatus({ compact = false }) {
   const { status, reconnect } = useSocketStatus();
   const s = STATES[status] ?? STATES.connecting;

@@ -1,10 +1,6 @@
 import { useId } from 'react';
 import { cn } from '../../utils/cn';
 
-/**
- * CrowdWatch mark: an "aperture" — an open ring around a focal point, i.e. watching a space.
- * tone: 'dark' text for light backgrounds (default), 'light' text for dark backgrounds.
- */
 export default function Logo({ tone = 'dark', showText = true, className }) {
   const gradientId = useId();
   return (

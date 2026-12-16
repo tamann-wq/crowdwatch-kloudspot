@@ -5,14 +5,12 @@ import { shortZoneName } from '../../utils/format';
 import { cn } from '../../utils/cn';
 import { SEVERITY } from './severity';
 
-/** One timeline row: direction node, visitor + action, zone/site, severity and time. */
 export default function AlertItem({ alert, timeZone, now, siteName }) {
   const isEntry = alert.direction === 'entry';
   const sev = SEVERITY[alert.severity] ?? SEVERITY.low;
   const DirIcon = isEntry ? LogIn : LogOut;
   return (
     <li className="group relative flex items-start gap-3 py-2.5 pl-0.5">
-      {/* timeline rail */}
       <span aria-hidden="true" className="absolute top-10 bottom-0 left-[17px] w-px bg-line group-last:hidden" />
       <span
         className={cn(

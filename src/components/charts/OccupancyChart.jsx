@@ -5,10 +5,9 @@ import { formatNumber } from '../../utils/format';
 import { AXIS_PROPS, CHART, GRID_PROPS } from './chartTheme';
 import ChartTooltip from './ChartTooltip';
 
-/** Hourly average occupancy (single series → no legend; peak is direct-labelled). */
+
 export default function OccupancyChart({ buckets, timeZone, peak }) {
   const gradientId = useId();
-  // Peak label sits above the dot; near the right edge it is right-aligned so it stays inside the plot.
   const peakIndex = peak ? buckets.findIndex((b) => b.utc === peak.utc) : -1;
   const nearEnd = peakIndex >= buckets.length - 2;
   return (

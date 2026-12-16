@@ -1,4 +1,3 @@
-/** Compact, accessible table used for the chart "Table" views. */
 export default function SimpleTable({ caption, columns, rows, rowKey }) {
   return (
     <table className="w-full text-[13px]">

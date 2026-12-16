@@ -1,6 +1,5 @@
 import { cn } from '../../utils/cn';
 
-/** Surface container with an optional header row (title, subtitle, actions). */
 export default function Card({ title, subtitle, actions, className, bodyClassName, children, as: Tag = 'section' }) {
   const hasHeader = title || actions;
   return (

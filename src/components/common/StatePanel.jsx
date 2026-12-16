@@ -2,7 +2,7 @@ import { AlertTriangle, Inbox, RotateCw } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import Button from './Button';
 
-/** Shared empty / error placeholder so every data view handles both states consistently. */
+
 export default function StatePanel({ variant = 'empty', title, message, onRetry, className }) {
   const isError = variant === 'error';
   const Icon = isError ? AlertTriangle : Inbox;
