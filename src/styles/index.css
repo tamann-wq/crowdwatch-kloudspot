@@ -1,47 +1,41 @@
 @import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
-/* ==========================================================================
-   CrowdWatch design system — "Precision"
-   Cool zinc canvas · white surfaces with hairline borders · indigo-violet accent
-   · ink "live" surfaces for real-time data · monospace numerals for time.
-   Every text/background pair below is checked against WCAG AA (4.5:1).
-   ========================================================================== */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
 
-  /* Neutrals */
+
   --color-canvas: #f5f6f8;
   --color-surface: #ffffff;
   --color-surface-2: #fafafb;
   --color-line: #e6e7eb;
   --color-line-strong: #d3d5db;
   --color-ink: #0b0d12;
-  --color-ink-2: #3c4250; /* 9.3:1 on canvas */
-  --color-ink-3: #5f6573; /* 5.4:1 on canvas, 5.8:1 on white */
+  --color-ink-2: #3c4250; 
+  --color-ink-3: #5f6573; 
 
-  /* Ink surfaces (live hero card, tooltips) */
+ 
   --color-night: #0b0d12;
   --color-night-2: #161922;
   --color-night-line: #262a36;
-  --color-night-text: #a3a9b6; /* 8.2:1 on night */
+  --color-night-text: #a3a9b6; 
 
-  /* Brand — indigo-violet */
+
   --color-brand-50: #f1f0ff;
   --color-brand-100: #e4e2ff;
   --color-brand-200: #cbc7fe;
   --color-brand-300: #aaa3fb;
   --color-brand-400: #8b83f7;
   --color-brand-500: #6c63f0;
-  --color-brand-600: #5548e0; /* white text 6.2:1 */
+  --color-brand-600: #5548e0; 
   --color-brand-700: #4537c4;
   --color-brand-800: #372d99;
 
-  /* Status (reserved — never used as chart series) */
+  
   --color-ok: #0f7a3d;
   --color-ok-soft: #e9f7ef;
-  --color-live: #4ade80; /* on night surfaces only */
+  --color-live: #4ade80;
   --color-warn: #a85a00;
   --color-warn-soft: #fdf4e3;
   --color-danger: #c2302a;
@@ -49,7 +43,7 @@
   --color-info: #2c5fd3;
   --color-info-soft: #ecf2fe;
 
-  /* Data-viz series (validated all-pairs: CVD ΔE ≥ 12, contrast ≥ 3:1 on white) */
+ 
   --color-series-occupancy: #5548e0;
   --color-series-male: #00927f;
   --color-series-female: #d9601a;
@@ -117,7 +111,6 @@
 }
 
 @layer components {
-  /* Surfaces */
   .card {
     @apply rounded-card border border-line bg-surface shadow-(--shadow-card);
   }
@@ -128,7 +121,7 @@
     @apply rounded-card border border-night-line bg-night text-white shadow-(--shadow-lift);
   }
 
-  /* Typography helpers */
+
   .eyebrow {
     @apply text-[11px] font-semibold tracking-[0.08em] text-ink-3 uppercase;
   }
@@ -136,7 +129,7 @@
     @apply font-semibold tracking-[-0.03em] tabular-nums;
   }
 
-  /* Form fields */
+
   .field-input {
     @apply h-11 w-full rounded-lg border border-line-strong bg-surface px-3.5 text-sm text-ink shadow-(--shadow-xs)
       transition-[border-color,box-shadow] duration-150 placeholder:text-ink-3/80
@@ -147,7 +140,7 @@
     @apply border-danger focus:border-danger focus:ring-danger/15;
   }
 
-  /* Skeleton shimmer */
+
   .skeleton {
     background: linear-gradient(90deg, var(--color-line) 0%, #eef0f3 40%, var(--color-line) 80%);
     background-size: 200% 100%;
@@ -160,7 +153,7 @@
     @apply animate-shimmer;
   }
 
-  /* Page-section entrance (disabled by prefers-reduced-motion below) */
+
   .enter {
     @apply animate-enter;
   }
