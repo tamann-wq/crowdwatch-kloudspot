@@ -6,7 +6,7 @@ import Spinner from './components/common/Spinner';
 import AppLayout from './layouts/AppLayout';
 import Login from './pages/Login';
 
-// Charts (Recharts) are only needed after sign-in — split them out of the login bundle.
+
 const Overview = lazy(() => import('./pages/Overview'));
 const CrowdEntries = lazy(() => import('./pages/CrowdEntries'));
 
@@ -18,7 +18,7 @@ const PageFallback = () => (
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/crowdwatch-kloudspot">
       <AuthProvider>
         <Routes>
           <Route element={<PublicOnlyRoute />}>
