@@ -6,7 +6,7 @@ export const RANGE_PRESETS = [
   { id: '7d', label: 'Last 7 days', days: 6 },
 ];
 
-/** Range for a preset, as "YYYY-MM-DD" calendar dates in the site timezone (`today` = site-local date). */
+
 export function presetRange(presetId, today) {
   const p = RANGE_PRESETS.find((x) => x.id === presetId) ?? RANGE_PRESETS[0];
   if (p.single) {

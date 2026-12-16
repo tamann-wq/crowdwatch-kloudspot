@@ -1,25 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import {
-  addDays,
-  formatHour,
-  formatRelative,
-  formatUtcOffset,
-  previousDayWindow,
-  safeTimeZone,
-  startOfZonedDay,
-  todayRange,
-  zonedDateRangeToUtc,
-  zonedDateString,
-} from './time';
+import { addDays, formatHour, formatRelative, formatUtcOffset, previousDayWindow, safeTimeZone, startOfZonedDay,todayRange, zonedDateRangeToUtc,zonedDateString,} from './time';
 
 const iso = (ms) => new Date(ms).toISOString();
-const NOW = Date.UTC(2026, 11, 15, 9, 30); // 2026-12-15T09:30Z
+const NOW = Date.UTC(2026, 11, 15, 9, 30);
 
 describe('startOfZonedDay', () => {
   it.each([
     ['Asia/Dubai', '2026-12-14T20:00:00.000Z'],
     ['America/Los_Angeles', '2026-12-15T08:00:00.000Z'],
-    ['Asia/Kolkata', '2026-12-14T18:30:00.000Z'], // half-hour offset
+    ['Asia/Kolkata', '2026-12-14T18:30:00.000Z'], 
     ['Asia/Tokyo', '2026-12-14T15:00:00.000Z'],
     ['UTC', '2026-12-15T00:00:00.000Z'],
   ])('local midnight in %s', (tz, expected) => {
@@ -27,7 +16,6 @@ describe('startOfZonedDay', () => {
   });
 
   it('handles DST transition days', () => {
-    // US spring-forward (23h day) and fall-back (25h day)
     expect(iso(startOfZonedDay(Date.UTC(2026, 2, 8, 20), 'America/Los_Angeles'))).toBe('2026-03-08T08:00:00.000Z');
     expect(iso(startOfZonedDay(Date.UTC(2026, 10, 1, 20), 'America/Los_Angeles'))).toBe('2026-11-01T07:00:00.000Z');
   });

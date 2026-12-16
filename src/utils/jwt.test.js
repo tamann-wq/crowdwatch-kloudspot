@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decodeJwt, getExpiryMs, isTokenExpired } from './jwt';
 
-// Unsigned fixture tokens built in the test — not real credentials.
-// Real JWT segments are base64url of UTF-8 bytes.
+
 const b64 = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const token = (claims) => `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64(claims)}.signature`;
 
