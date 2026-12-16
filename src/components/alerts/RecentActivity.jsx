@@ -5,6 +5,7 @@ import StatePanel from '../common/StatePanel';
 import AlertItem from './AlertItem';
 
 const VISIBLE = 12;
+
 export default function RecentActivity({ site, className }) {
   const alerts = useLiveAlerts(site?.siteId);
   const { status } = useSocketStatus();
