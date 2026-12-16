@@ -82,7 +82,7 @@ function EntriesView({ site }) {
         }
       />
 
-      {/* Summary strip */}
+    
       <div
         className="card enter grid grid-cols-2 gap-px overflow-hidden bg-line xl:grid-cols-4"
         role="group"

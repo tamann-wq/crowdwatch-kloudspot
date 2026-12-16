@@ -26,15 +26,10 @@ export default function Overview() {
   return <SiteGate>{(site) => <Dashboard key={site.siteId} site={site} />}</SiteGate>;
 }
 
-/**
- * Keyed by siteId: switching sites remounts, so no state from the previous site survives.
- * Deliberately has no clock or live-event subscription: those live in small leaf components
- * (SiteClock, RelativeTime, LiveOccupancyCard, LiveGenderSplit) so the charts only re-render
- * when their own data changes.
- */
+
 function Dashboard({ site }) {
   const tz = site.timezone;
-  // UTC offset only changes on DST transitions; computing it once per mount is sufficient.
+ 
   const [offset] = useState(() => formatUtcOffset(Date.now(), tz));
   const { summary, occupancy, demographics, refetchAll, isRefreshing, updatedAt, staleError } = useOverviewAnalytics(site);
 
@@ -68,7 +63,7 @@ function Dashboard({ site }) {
 
       {staleError && <StaleDataNotice updatedAt={updatedAt} error={staleError} onRetry={refetchAll} retrying={isRefreshing} />}
 
-      {/* KPIs */}
+    
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <LiveOccupancyCard siteId={site.siteId} occupancy={occupancy} tz={tz} />
 
@@ -123,7 +118,7 @@ function Dashboard({ site }) {
         />
       </div>
 
-      {/* Occupancy + activity */}
+      
       <div className="grid gap-4 xl:grid-cols-3">
         <ChartCard
           className="xl:col-span-2"
@@ -152,7 +147,7 @@ function Dashboard({ site }) {
         <RecentActivity site={site} />
       </div>
 
-      {/* Demographics + zones */}
+      
       <div className="grid gap-4 xl:grid-cols-3">
         <ChartCard
           className="xl:col-span-2"
@@ -191,11 +186,7 @@ function Dashboard({ site }) {
   );
 }
 
-/**
- * Current occupancy comes from `live_occupancy`. Until the first event for this site
- * arrives, show the latest hourly average from the REST API — explicitly labelled.
- * The sparkline re-uses today's hourly buckets already loaded for the occupancy chart.
- */
+
 function LiveOccupancyCard({ siteId, occupancy, tz }) {
   const live = useLiveOccupancy(siteId);
   const trend = occupancy.data?.buckets?.map((b) => b.avg);
@@ -243,7 +234,7 @@ function LiveOccupancyCard({ siteId, occupancy, tz }) {
   );
 }
 
-/** Live male/female split from the latest `live_occupancy` genderCount for this site. */
+
 function LiveGenderSplit({ siteId }) {
   const live = useLiveOccupancy(siteId);
   if (live?.male == null || live?.female == null) {
